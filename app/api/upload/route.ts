@@ -11,11 +11,12 @@ export async function POST(req: Request) {
   const lines = pdfData.text.split('\n');
   const tasks = lines
     .map((line: string) => {
-      const match = line.match(/(\d{1,2}\/\d{1,2}\/\d{4})\s*[-–]\s*(.+)/);
+      const normalizedLine = line.replace(/[–—]/g, '-').trim(); // Normalize dashes and trim whitespace
+      const match = normalizedLine.match(/(\d{1,2}\/\d{1,2}\/\d{4})\s*-\s*(.+)/);
       if (!match) return null;
       return { date: match[1], task: match[2] };
     })
-    .filter((t: { date: string; task: string } | null): t is { date: string; task: string } => t !== null);
+    .filter((t): t is { date: string; task: string } => t !== null);
 
   return NextResponse.json({ tasks });
 }
