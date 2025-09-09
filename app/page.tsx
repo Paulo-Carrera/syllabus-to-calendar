@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
+import styles from './HomePage.module.css';
 
 type Task = { date: string; task: string };
 
@@ -42,25 +43,25 @@ export default function HomePage() {
   };
 
   return (
-    <main style={{ padding: '2rem', maxWidth: '700px', margin: 'auto' }}>
+    <main className={styles.main}>
       <h1>Syllabus to Calendar</h1>
 
       <textarea
+        className={styles.textarea}
         rows={10}
         value={input}
         onChange={e => setInput(e.target.value)}
         placeholder="Paste your syllabus here..."
-        style={{ width: '100%', marginBottom: '1rem' }}
       />
 
       <input
         type="file"
         accept=".pdf"
         onChange={handleFileUpload}
-        style={{ marginBottom: '1rem' }}
+        className={styles.fileInput}
       />
 
-      <button onClick={handleParse} style={{ marginBottom: '2rem' }}>
+      <button onClick={handleParse} className={styles.button}>
         Parse Syllabus
       </button>
 
@@ -68,18 +69,16 @@ export default function HomePage() {
         onClickDay={setSelectedDate}
         tileContent={({ date }) => {
           const hasTask = getTasksForDate(date).length > 0;
-          return hasTask ? <span style={{ color: 'red' }}>•</span> : null;
+          return hasTask ? <span className={styles.taskDot}>•</span> : null;
         }}
       />
 
       {selectedDate && (
-        <div style={{ marginTop: '2rem' }}>
+        <div className={styles.taskList}>
           <h3>Tasks on {selectedDate.toLocaleDateString()}</h3>
           <ul>
             {getTasksForDate(selectedDate).map((t, i) => (
-              <li key={i}>
-                <strong>{t.task}</strong>
-              </li>
+              <li key={i}>{t.task}</li>
             ))}
           </ul>
         </div>

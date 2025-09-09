@@ -1,0 +1,92 @@
+/* Container */
+.main {
+  padding: 2rem;
+  max-width: 700px;
+  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+/* Header */
+.main h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Textarea */
+.textarea {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  resize: vertical;
+}
+
+/* File input */
+.fileInput {
+  margin-bottom: 1rem;
+}
+
+/* Button */
+.button {
+  background-color: #0078d4;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #005fa3;
+}
+
+/* Calendar customization */
+.react-calendar {
+  border: none;
+  font-size: 0.9rem;
+}
+
+.react-calendar__tile {
+  padding: 0.5rem;
+  position: relative;
+}
+
+.react-calendar__tile--active {
+  background-color: #e6f7ff;
+}
+
+.taskDot {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+  color: #d83b01;
+}
+
+/* Task list */
+.taskList {
+  margin-top: 2rem;
+}
+
+.taskList h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.taskList ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.taskList li {
+  background-color: #f3f2f1;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
